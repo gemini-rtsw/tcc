@@ -539,12 +539,26 @@ itcl::body TcsConfigControl::apply {} {
    # stays out of follow after the slew (see the REL-372 blocks below); the
    # operator re-enables it from the TCS panel.
    set stoppedFollow {}
-   foreach {probe sadrec cmd} {P1 p1FollowS p1Follow P2 p2FollowS p2Follow} {
-      if { [isFollowing agssad $sadrec] } {
-         cs $cmd set followState Off
-         logger command $cmd
-         lappend stoppedFollow $probe
-      }
+   
+   set unfollowPwfs1Flag [$slewOptions cget -unfollowPwfs1]
+   set unfollowPwfs2Flag [$slewOptions cget -unfollowPwfs2]
+   if { $unfollowPwfs1Flag } {
+       foreach {probe sadrec cmd} {P1 p1FollowS p1Follow} {
+          if { [isFollowing agssad $sadrec] } {
+             cs $cmd set followState Off
+             logger command $cmd
+             lappend stoppedFollow $probe
+          }
+       }
+   }
+   if { $unfollowPwfs2Flag } {
+       foreach {probe sadrec cmd} {P2 p2FollowS p2Follow} {
+          if { [isFollowing agssad $sadrec] } {
+             cs $cmd set followState Off
+             logger command $cmd
+             lappend stoppedFollow $probe
+          }
+       }
    }
    if { [llength $stoppedFollow] } {
       if { [catch {cs tcsApply post} msg] } {
