@@ -82,6 +82,8 @@ itcl::class SlewOptions {
       variable ignoreao 0 { set ::Flags(ignoreao) $ignoreao }
       variable restoreFigure 0
       variable turnOffGCAL 0 
+      variable unfollowPwfs1 {}
+      variable unfollowPwfs2 {}
    }
 }
 
@@ -103,6 +105,13 @@ itcl::body SlewOptions::apply {comp} {
    cs slew set slewOiwfs [list $slewOiwfs]
    cs slew set slewGeMS [list $slewGeMS]
    cs slew set slewAowfs [list $slewAowfs]
+# Blank means not set (always so at MK), so there is nothing to send.
+   if { $unfollowPwfs1 ne "" } {
+      cs slew set unfollowPwfs1 [list $unfollowPwfs1]
+   }
+   if { $unfollowPwfs2 ne "" } {
+      cs slew set unfollowPwfs2 [list $unfollowPwfs2]
+   }
    logger command slew
 
 # Clearing the instrument offsets through the slew command confuses the 
@@ -137,6 +146,8 @@ itcl::body SlewOptions::init {} {
    set slewOiwfs {}
    set slewGeMS {}
    set slewAowfs {}
+   set unfollowPwfs1 {}
+   set unfollowPwfs2 {}
    set resetao 0
    set disableao 0
    set ltcscheck 0
@@ -165,6 +176,8 @@ itcl::body SlewOptions::save {node} {
    param $node slewOiwfs $sleOiwfs
    param $node slewGeMS $sleGeMS
    param $node slewAowfs $sleAowfs
+   param $node unfollowPwfs1 $slePwfs1
+   param $node unfollowPwfs2 $slePwfs2
    param $node resetao $resetao
    param $node disableao $disableao
    param $node ltcscheck $ltcscheck

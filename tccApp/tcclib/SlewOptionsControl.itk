@@ -32,6 +32,8 @@ itcl::class SlewOptionsControl {
       variable instrOffset
       variable slewPwfs1
       variable slewPwfs2
+      variable unfollowPwfs1
+      variable unfollowPwfs2
       variable slewOiwfs
       variable slewGeMS
       variable slewAowfs
@@ -173,6 +175,20 @@ itcl::body SlewOptionsControl::constructor args {
          $itk_component(restorefig) $itk_component(turnOffGCAL) \
          -pady 2 -anchor w
    if { [calparam cget -site] eq "CP" } {
+# The unfollow options are for CP only. At MK they stay blank and Set/Slew
+# always takes P1 and P2 out of follow.
+      itk_component add unfollowPwfs2 {
+         checkbutton $w.unfollowPwfs2 -variable [itcl::scope unfollowPwfs2] \
+               -onvalue On -offvalue Off \
+               -text "PWFS2 Unfollow Option"
+      }
+      itk_component add unfollowPwfs1 {
+         checkbutton $w.unfollowPwfs1 -variable [itcl::scope unfollowPwfs1] \
+               -onvalue On -offvalue Off \
+               -text "PWFS1 Unfollow Option"
+      }
+      pack $itk_component(unfollowPwfs1) $itk_component(unfollowPwfs2) \
+            -after $itk_component(slewAowfs) -pady 2 -anchor w
       itk_component add ignoreao {
          checkbutton $w.ignoreao -variable [itcl::scope ignoreao] \
                -text "Don't apply adaptive optics configuration"
@@ -206,6 +222,8 @@ itcl::body SlewOptionsControl::load {name} {
    set slewOiwfs [$name cget -slewOiwfs]
    set slewGeMS [$name cget -slewGeMS]
    set slewAowfs [$name cget -slewAowfs]
+   set unfollowPwfs1 [$name cget -unfollowPwfs1]
+   set unfollowPwfs2 [$name cget -unfollowPwfs2]
    set resetao [$name cget -resetao]
    set disableao [$name cget -disableao]
    set ltcscheck [$name cget -ltcscheck]
@@ -226,6 +244,7 @@ itcl::body SlewOptionsControl::save {name} {
          -instrOffset $instrOffset -slewPwfs1 $slewPwfs1 \
          -slewPwfs2 $slewPwfs2 -slewOiwfs $slewOiwfs \
          -slewGeMS $slewGeMS -slewAowfs $slewAowfs \
+         -unfollowPwfs1 $unfollowPwfs1 -unfollowPwfs2 $unfollowPwfs2 \
          -resetao $resetao -disableao $disableao \
          -ltcscheck $ltcscheck -restoreFigure $restoreM1 \
          -turnOffGCAL $turnOffGCAL
