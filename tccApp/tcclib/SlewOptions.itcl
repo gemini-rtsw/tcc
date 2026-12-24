@@ -105,8 +105,13 @@ itcl::body SlewOptions::apply {comp} {
    cs slew set slewOiwfs [list $slewOiwfs]
    cs slew set slewGeMS [list $slewGeMS]
    cs slew set slewAowfs [list $slewAowfs]
-   cs slew set unfollowPwfs1 [list $unfollowPwfs1]
-   cs slew set unfollowPwfs2 [list $unfollowPwfs2]
+# Blank means not set (always so at MK), so there is nothing to send.
+   if { $unfollowPwfs1 ne "" } {
+      cs slew set unfollowPwfs1 [list $unfollowPwfs1]
+   }
+   if { $unfollowPwfs2 ne "" } {
+      cs slew set unfollowPwfs2 [list $unfollowPwfs2]
+   }
    logger command slew
 
 # Clearing the instrument offsets through the slew command confuses the 

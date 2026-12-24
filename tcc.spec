@@ -221,6 +221,8 @@ rm -rf $RPM_BUILD_ROOT
 - REL-4661: new Slew Options "PWFS1 Unfollow Option" and "PWFS2 Unfollow
   Option" choose whether Set/Slew takes P1/P2 out of follow first. Written by
   Cristian Urrutia for Gemini South (GSFR-45803), brought over from GitLab.
+  The options show at CP only. Where they are not set, as at MK, P1 and P2
+  are taken out of follow as before.
 
 * Mon Nov 09 2026 Hawi Stecher <hawi.stecher@noirlab.edu> 1.0-8
 - REL-827: Set/Slew while Swapped now reverts first. Previously the slew sent

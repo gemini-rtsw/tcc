@@ -142,16 +142,6 @@ itcl::body SlewOptionsControl::constructor args {
             -onvalue On -offvalue Off \
             -text "AO Slew Option"
    }
-   itk_component add unfollowPwfs2 {
-      checkbutton $w.unfollowPwfs2 -variable [itcl::scope unfollowPwfs2] \
-            -onvalue On -offvalue Off \
-            -text "PWFS2 Unfollow Option"
-   }
-   itk_component add unfollowPwfs1 {
-      checkbutton $w.unfollowPwfs1 -variable [itcl::scope unfollowPwfs1] \
-            -onvalue On -offvalue Off \
-            -text "PWFS1 Unfollow Option"
-   }
    itk_component add resetao {
       checkbutton $w.resetao -variable [itcl::scope resetao] \
             -text "Reset active optics configuration"
@@ -181,12 +171,24 @@ itcl::body SlewOptionsControl::constructor args {
          $itk_component(slewPwfs1) $itk_component(slewPwfs2) \
          $itk_component(slewPwfs2) $itk_component(slewOiwfs) \
          $itk_component(slewGeMS) $itk_component(slewAowfs) \
-         $itk_component(unfollowPwfs1) $itk_component(unfollowPwfs1) \
-         $itk_component(unfollowPwfs1) $itk_component(unfollowPwfs2) \
          $itk_component(disableao) $itk_component(ltcscheck) \
          $itk_component(restorefig) $itk_component(turnOffGCAL) \
          -pady 2 -anchor w
    if { [calparam cget -site] eq "CP" } {
+# The unfollow options are for CP only. At MK they stay blank and Set/Slew
+# always takes P1 and P2 out of follow.
+      itk_component add unfollowPwfs2 {
+         checkbutton $w.unfollowPwfs2 -variable [itcl::scope unfollowPwfs2] \
+               -onvalue On -offvalue Off \
+               -text "PWFS2 Unfollow Option"
+      }
+      itk_component add unfollowPwfs1 {
+         checkbutton $w.unfollowPwfs1 -variable [itcl::scope unfollowPwfs1] \
+               -onvalue On -offvalue Off \
+               -text "PWFS1 Unfollow Option"
+      }
+      pack $itk_component(unfollowPwfs1) $itk_component(unfollowPwfs2) \
+            -after $itk_component(slewAowfs) -pady 2 -anchor w
       itk_component add ignoreao {
          checkbutton $w.ignoreao -variable [itcl::scope ignoreao] \
                -text "Don't apply adaptive optics configuration"

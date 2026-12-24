@@ -539,10 +539,12 @@ itcl::body TcsConfigControl::apply {} {
    # stays out of follow after the slew (see the REL-372 blocks below); the
    # operator re-enables it from the TCS panel.
    set stoppedFollow {}
-   
+
+   # The unfollow slew options can turn this off per probe. A blank option
+   # means it was never set (always so at MK): take the probe out of follow.
    set unfollowPwfs1Flag [$slewOptions cget -unfollowPwfs1]
    set unfollowPwfs2Flag [$slewOptions cget -unfollowPwfs2]
-   if { $unfollowPwfs1Flag } {
+   if { $unfollowPwfs1Flag eq "" || $unfollowPwfs1Flag } {
        foreach {probe sadrec cmd} {P1 p1FollowS p1Follow} {
           if { [isFollowing agssad $sadrec] } {
              cs $cmd set followState Off
@@ -551,7 +553,7 @@ itcl::body TcsConfigControl::apply {} {
           }
        }
    }
-   if { $unfollowPwfs2Flag } {
+   if { $unfollowPwfs2Flag eq "" || $unfollowPwfs2Flag } {
        foreach {probe sadrec cmd} {P2 p2FollowS p2Follow} {
           if { [isFollowing agssad $sadrec] } {
              cs $cmd set followState Off
