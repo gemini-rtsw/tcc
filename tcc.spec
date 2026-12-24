@@ -4,7 +4,7 @@
 # Define version and release
 %define name tcc
 %define version 1.0
-%define release 8
+%define release 10
 # Short git hash of the built commit; exported by gemini-rtsw-ci/build_rpm.sh
 # into the build container (same pattern as tcslib/gemUtil).
 %define checkout %(if [ -n "$GIT_HASH" ]; then echo "$GIT_HASH"; else git rev-parse --short HEAD 2>/dev/null || echo nogit; fi)
@@ -217,6 +217,11 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Dec 23 2026 Hawi Stecher <hawi.stecher@noirlab.edu> 1.0-10
+- REL-4661: new Slew Options "PWFS1 Unfollow Option" and "PWFS2 Unfollow
+  Option" choose whether Set/Slew takes P1/P2 out of follow first. Written by
+  Cristian Urrutia for Gemini South (GSFR-45803), brought over from GitLab.
+
 * Mon Nov 09 2026 Hawi Stecher <hawi.stecher@noirlab.edu> 1.0-8
 - REL-827: Set/Slew while Swapped now reverts first. Previously the slew sent
   the swapped configuration (guide star as science target) and left the field
